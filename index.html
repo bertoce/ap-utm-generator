@@ -5,318 +5,482 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ARTPOWER UTM Link Generator</title>
 <style>
+  /* ─── Windows 2000 System Colors ─── */
   :root {
-    --green-dark: #1a3a2a;
-    --green-mid: #2d5a3f;
-    --green-light: #4a8c6a;
-    --cream: #f5f0e8;
-    --cream-dark: #e8e0d0;
-    --text: #1a1a1a;
-    --text-light: #5a5a5a;
-    --accent: #c4a35a;
-    --red: #c45a5a;
+    --win-bg: #d4d0c8;
+    --win-dark: #808080;
+    --win-darker: #404040;
+    --win-light: #ffffff;
+    --win-face: #d4d0c8;
+    --win-text: #000000;
+    --win-disabled: #808080;
+    --win-hilight: #0a246a;
+    --win-hilight-text: #ffffff;
+    --win-titlebar-start: #0a246a;
+    --win-titlebar-end: #a6caf0;
+    --win-red: #cc0000;
+    --win-green: #008000;
+    --win-link: #0000cc;
+    --win-inset-bg: #ffffff;
+    --font: "Tahoma", "MS Sans Serif", Arial, sans-serif;
+    --font-mono: "Courier New", Courier, monospace;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: var(--cream);
-    color: var(--text);
+    font-family: var(--font);
+    font-size: 11px;
+    background: #008080; /* classic teal desktop */
+    color: var(--win-text);
     min-height: 100vh;
-    padding: 0;
+    padding: 8px;
   }
 
-  header {
-    background: var(--green-dark);
-    color: white;
-    padding: 28px 32px;
-  }
-
-  header h1 {
-    font-size: 22px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-
-  header p {
-    font-size: 14px;
-    color: #a8c4b4;
-  }
-
-  .container {
+  /* ─── Main Window ─── */
+  .window {
+    background: var(--win-face);
+    border-top: 2px solid var(--win-light);
+    border-left: 2px solid var(--win-light);
+    border-right: 2px solid var(--win-dark);
+    border-bottom: 2px solid var(--win-dark);
     max-width: 720px;
     margin: 0 auto;
-    padding: 28px 24px;
+    box-shadow: 2px 2px 0 #000000;
   }
 
-  .field-group {
-    margin-bottom: 20px;
+  /* ─── Title Bar ─── */
+  .title-bar {
+    background: linear-gradient(90deg, var(--win-titlebar-start) 0%, var(--win-titlebar-end) 100%);
+    color: var(--win-hilight-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 4px 3px 6px;
+    height: 22px;
+    user-select: none;
   }
 
+  .title-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  .title-bar-icon {
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+
+  .title-bar-buttons {
+    display: flex;
+    gap: 2px;
+  }
+
+  .title-btn {
+    width: 16px;
+    height: 14px;
+    background: var(--win-face);
+    border-top: 1px solid var(--win-light);
+    border-left: 1px solid var(--win-light);
+    border-right: 1px solid var(--win-dark);
+    border-bottom: 1px solid var(--win-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-family: var(--font);
+    cursor: pointer;
+    color: var(--win-text);
+    font-weight: bold;
+    line-height: 1;
+  }
+
+  .title-btn:active {
+    border-top: 1px solid var(--win-dark);
+    border-left: 1px solid var(--win-dark);
+    border-right: 1px solid var(--win-light);
+    border-bottom: 1px solid var(--win-light);
+  }
+
+  /* ─── Menu Bar ─── */
+  .menu-bar {
+    background: var(--win-face);
+    border-bottom: 1px solid var(--win-dark);
+    display: flex;
+    align-items: center;
+    padding: 2px 4px;
+    gap: 0;
+  }
+
+  .menu-item {
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--win-text);
+  }
+
+  .menu-item:hover {
+    background: var(--win-hilight);
+    color: var(--win-hilight-text);
+  }
+
+  /* ─── Content Area ─── */
+  .window-body {
+    padding: 8px;
+  }
+
+  /* ─── Group Box (fieldset-like) ─── */
+  .group-box {
+    border-top: 1px solid var(--win-dark);
+    border-left: 1px solid var(--win-dark);
+    border-right: 1px solid var(--win-light);
+    border-bottom: 1px solid var(--win-light);
+    padding: 12px 8px 8px 8px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .group-box-inner {
+    border-top: 1px solid var(--win-light);
+    border-left: 1px solid var(--win-light);
+    border-right: 1px solid var(--win-dark);
+    border-bottom: 1px solid var(--win-dark);
+    padding: 10px 8px 8px 8px;
+    position: relative;
+  }
+
+  .group-label {
+    position: absolute;
+    top: -7px;
+    left: 8px;
+    background: var(--win-face);
+    padding: 0 4px;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--win-text);
+  }
+
+  /* ─── Form Elements ─── */
   label {
     display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 6px;
+    font-size: 11px;
+    color: var(--win-text);
+    margin-bottom: 3px;
   }
 
   label .required {
-    color: var(--red);
-    margin-left: 2px;
+    color: var(--win-red);
   }
 
   label .hint {
-    font-weight: 400;
-    color: var(--text-light);
-    font-size: 12px;
-    margin-left: 6px;
+    color: var(--win-disabled);
+    font-size: 10px;
+    margin-left: 4px;
   }
 
   input[type="text"], select {
     width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid var(--cream-dark);
-    border-radius: 8px;
-    font-size: 15px;
-    background: white;
-    color: var(--text);
-    transition: border-color 0.15s;
+    padding: 2px 4px;
+    border-top: 1px solid var(--win-dark);
+    border-left: 1px solid var(--win-dark);
+    border-right: 1px solid var(--win-light);
+    border-bottom: 1px solid var(--win-light);
+    outline: 1px solid var(--win-darker);
+    outline-offset: -1px;
+    font-family: var(--font);
+    font-size: 11px;
+    background: var(--win-inset-bg);
+    color: var(--win-text);
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%23d4d0c8'/%3E%3Cpath d='M4 6l4 4 4-4z' fill='%23000'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0px center;
+    padding-right: 18px;
+    cursor: pointer;
   }
 
   input[type="text"]:focus, select:focus {
-    outline: none;
-    border-color: var(--green-light);
+    outline: 1px dotted var(--win-text);
+    outline-offset: -2px;
   }
 
   input[type="text"]::placeholder {
-    color: #b0a898;
+    color: var(--win-disabled);
+    font-style: italic;
   }
 
   .row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 8px;
   }
 
-  .divider {
-    height: 1px;
-    background: var(--cream-dark);
-    margin: 24px 0;
+  .field-group {
+    margin-bottom: 6px;
   }
 
-  .output-section {
-    background: white;
-    border: 1.5px solid var(--cream-dark);
-    border-radius: 12px;
-    padding: 20px;
-    margin-top: 8px;
+  /* ─── Win2K Buttons ─── */
+  .btn {
+    padding: 3px 12px;
+    font-family: var(--font);
+    font-size: 11px;
+    background: var(--win-face);
+    color: var(--win-text);
+    border-top: 1.5px solid var(--win-light);
+    border-left: 1.5px solid var(--win-light);
+    border-right: 1.5px solid var(--win-darker);
+    border-bottom: 1.5px solid var(--win-darker);
+    cursor: pointer;
+    min-width: 75px;
+    white-space: nowrap;
+    user-select: none;
+    outline: 1px solid var(--win-dark);
+    outline-offset: -2px;
+    border-radius: 0;
   }
 
-  .output-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-light);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
+  .btn:hover {
+    background: var(--win-face);
   }
 
-  .output-url {
-    font-family: 'SF Mono', Monaco, Consolas, monospace;
-    font-size: 13px;
-    color: var(--green-dark);
-    word-break: break-all;
-    line-height: 1.6;
-    padding: 12px;
-    background: var(--cream);
-    border-radius: 8px;
-    min-height: 48px;
+  .btn:active {
+    border-top: 1.5px solid var(--win-darker);
+    border-left: 1.5px solid var(--win-darker);
+    border-right: 1.5px solid var(--win-light);
+    border-bottom: 1.5px solid var(--win-light);
+    padding: 4px 11px 2px 13px;
   }
 
-  .output-url .utm-param {
-    color: var(--green-light);
+  .btn:focus {
+    outline: 1px dotted var(--win-text);
+    outline-offset: -4px;
   }
 
-  .output-url .placeholder-msg {
-    color: #b0a898;
-    font-style: italic;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  .btn-primary {
+    font-weight: bold;
+    outline: 2px solid var(--win-text);
+    outline-offset: -3px;
   }
 
   .btn-row {
     display: flex;
-    gap: 10px;
-    margin-top: 14px;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 8px;
   }
 
-  .btn {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .btn-primary {
-    background: var(--green-dark);
-    color: white;
-  }
-
-  .btn-primary:hover {
-    background: var(--green-mid);
-  }
-
-  .btn-secondary {
-    background: var(--cream-dark);
-    color: var(--text);
-  }
-
-  .btn-secondary:hover {
-    background: #d8d0c0;
-  }
-
-  .btn:active {
-    transform: scale(0.98);
-  }
-
-  .copied-toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(60px);
-    background: var(--green-dark);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    opacity: 0;
-    transition: all 0.25s ease;
-    pointer-events: none;
-    z-index: 100;
-  }
-
-  .copied-toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  .history-section {
-    margin-top: 32px;
-  }
-
-  .history-section h3 {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-light);
-    margin-bottom: 12px;
-  }
-
-  .history-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 10px 12px;
-    background: white;
-    border: 1px solid var(--cream-dark);
-    border-radius: 8px;
+  /* ─── Output / Status Bar ─── */
+  .output-section {
+    background: var(--win-face);
     margin-bottom: 8px;
-    gap: 12px;
   }
 
-  .history-item-url {
-    font-family: 'SF Mono', Monaco, Consolas, monospace;
+  .output-label {
     font-size: 11px;
-    color: var(--green-dark);
+    font-weight: bold;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .output-url {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--win-text);
     word-break: break-all;
     line-height: 1.5;
-    flex: 1;
+    padding: 4px 6px;
+    min-height: 40px;
+    background: var(--win-inset-bg);
+    border-top: 1px solid var(--win-dark);
+    border-left: 1px solid var(--win-dark);
+    border-right: 1px solid var(--win-light);
+    border-bottom: 1px solid var(--win-light);
+    outline: 1px solid var(--win-darker);
+    outline-offset: -1px;
   }
 
-  .history-item-meta {
+  .output-url .utm-param {
+    color: var(--win-link);
+    font-weight: bold;
+  }
+
+  .output-url .placeholder-msg {
+    color: var(--win-disabled);
+    font-family: var(--font);
+    font-style: italic;
+  }
+
+  /* ─── Status Bar ─── */
+  .status-bar {
+    border-top: 1px solid var(--win-dark);
+    background: var(--win-face);
+    display: flex;
+    align-items: center;
+    padding: 2px 8px;
+    gap: 8px;
+  }
+
+  .status-panel {
+    border-top: 1px solid var(--win-dark);
+    border-left: 1px solid var(--win-dark);
+    border-right: 1px solid var(--win-light);
+    border-bottom: 1px solid var(--win-light);
+    padding: 1px 6px;
     font-size: 11px;
-    color: var(--text-light);
+    color: var(--win-text);
+    flex: 1;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .history-item .btn {
-    padding: 4px 10px;
-    font-size: 12px;
-    flex-shrink: 0;
+  /* ─── How It Works / Collapsible ─── */
+  .how-it-works {
+    margin-bottom: 8px;
   }
 
-  .validation-error {
-    color: var(--red);
-    font-size: 12px;
-    margin-top: 4px;
+  .how-it-works-toggle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    user-select: none;
+    padding: 1px 4px;
+    width: 100%;
+    background: var(--win-face);
+    border: none;
+    font-family: var(--font);
+    font-size: 11px;
+    text-align: left;
+    font-weight: bold;
+    color: var(--win-text);
+  }
+
+  .how-it-works-toggle:hover {
+    background: var(--win-hilight);
+    color: var(--win-hilight-text);
+  }
+
+  .how-it-works-toggle .arrow {
+    font-size: 9px;
+    transition: transform 0.1s;
+    display: inline-block;
+    font-style: normal;
+  }
+
+  .how-it-works.open .arrow {
+    transform: rotate(90deg);
+  }
+
+  .how-it-works-body {
     display: none;
+    padding: 6px 8px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--win-text);
+    background: var(--win-face);
+    border-top: 1px solid var(--win-dark);
+    border-left: 1px solid var(--win-dark);
+    border-right: 1px solid var(--win-light);
+    border-bottom: 1px solid var(--win-light);
   }
 
-  .field-group.error input,
-  .field-group.error select {
-    border-color: var(--red);
-  }
-
-  .field-group.error .validation-error {
+  .how-it-works.open .how-it-works-body {
     display: block;
   }
 
-  /* Tooltip styles */
+  .how-it-works-body p {
+    margin-bottom: 8px;
+  }
+
+  .how-it-works-body .step {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    align-items: flex-start;
+  }
+
+  .how-it-works-body .step-num {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    background: var(--win-hilight);
+    color: var(--win-hilight-text);
+    font-size: 10px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid var(--win-light);
+    border-left: 1px solid var(--win-light);
+    border-right: 1px solid var(--win-dark);
+    border-bottom: 1px solid var(--win-dark);
+    margin-top: 1px;
+  }
+
+  /* ─── Tooltip ─── */
   .tooltip-trigger {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--cream-dark);
-    color: var(--text-light);
-    font-size: 11px;
-    font-weight: 700;
+    width: 14px;
+    height: 14px;
+    background: var(--win-face);
+    border-top: 1px solid var(--win-light);
+    border-left: 1px solid var(--win-light);
+    border-right: 1px solid var(--win-dark);
+    border-bottom: 1px solid var(--win-dark);
+    color: var(--win-text);
+    font-size: 9px;
+    font-weight: bold;
     cursor: help;
-    margin-left: 6px;
+    margin-left: 4px;
     position: relative;
     vertical-align: middle;
     flex-shrink: 0;
-    transition: background 0.15s, color 0.15s;
+    font-family: var(--font);
   }
 
   .tooltip-trigger:hover {
-    background: var(--green-light);
-    color: white;
+    background: var(--win-hilight);
+    color: var(--win-hilight-text);
   }
 
   .tooltip-trigger .tooltip-box {
     display: none;
     position: absolute;
-    bottom: calc(100% + 8px);
+    bottom: calc(100% + 4px);
     left: 50%;
     transform: translateX(-50%);
-    width: 280px;
-    background: var(--green-dark);
-    color: #e8e8e8;
-    font-size: 13px;
+    width: 260px;
+    background: #ffffe1;
+    color: var(--win-text);
+    font-size: 11px;
     font-weight: 400;
     line-height: 1.5;
-    padding: 12px 14px;
-    border-radius: 10px;
+    padding: 4px 6px;
+    border: 1px solid var(--win-darker);
     z-index: 50;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
     pointer-events: none;
-  }
-
-  .tooltip-trigger .tooltip-box::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border: 6px solid transparent;
-    border-top-color: var(--green-dark);
+    font-family: var(--font);
+    text-align: left;
   }
 
   .tooltip-trigger:hover .tooltip-box {
@@ -324,297 +488,378 @@
   }
 
   .tooltip-box strong {
-    color: white;
-    font-weight: 600;
+    font-weight: bold;
   }
 
   .tooltip-box .tip-example {
     display: block;
-    margin-top: 6px;
-    padding: 6px 8px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 5px;
-    font-family: 'SF Mono', Monaco, Consolas, monospace;
-    font-size: 11px;
-    color: #c8ddd0;
+    margin-top: 4px;
+    padding: 2px 4px;
+    background: var(--win-face);
+    border: 1px inset;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--win-text);
     word-break: break-all;
   }
 
-  /* How it works banner */
-  .how-it-works {
-    background: white;
-    border: 1.5px solid var(--cream-dark);
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin-bottom: 24px;
-  }
-
-  .how-it-works-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .how-it-works-toggle h2 {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--green-dark);
-  }
-
-  .how-it-works-toggle .arrow {
-    font-size: 12px;
-    color: var(--text-light);
-    transition: transform 0.2s;
-  }
-
-  .how-it-works.open .arrow {
-    transform: rotate(180deg);
-  }
-
-  .how-it-works-body {
+  /* ─── Validation errors ─── */
+  .validation-error {
+    color: var(--win-red);
+    font-size: 10px;
+    margin-top: 2px;
     display: none;
-    margin-top: 12px;
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--text-light);
   }
 
-  .how-it-works.open .how-it-works-body {
+  .field-group.error input,
+  .field-group.error select {
+    outline: 1px solid var(--win-red);
+  }
+
+  .field-group.error .validation-error {
     display: block;
   }
 
-  .how-it-works-body .step {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
+  /* ─── History ─── */
+  .history-section {
+    margin-top: 8px;
   }
 
-  .how-it-works-body .step-num {
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--green-dark);
-    color: white;
-    font-size: 12px;
-    font-weight: 700;
+  .history-item {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1px;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 3px 6px;
+    background: var(--win-inset-bg);
+    border-top: 1px solid var(--win-dark);
+    border-left: 1px solid var(--win-dark);
+    border-right: 1px solid var(--win-light);
+    border-bottom: 1px solid var(--win-light);
+    outline: 1px solid var(--win-darker);
+    outline-offset: -1px;
+    margin-bottom: 4px;
+    gap: 8px;
   }
 
-  .how-it-works-body .step-text {
-    color: var(--text);
+  .history-item:hover {
+    background: #e8e4e0;
+  }
+
+  .history-item-url {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--win-link);
+    word-break: break-all;
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .history-item-meta {
+    font-size: 10px;
+    color: var(--win-disabled);
+    white-space: nowrap;
+    align-self: center;
+  }
+
+  .history-item .btn {
+    padding: 1px 8px;
+    font-size: 10px;
+    min-width: 40px;
+  }
+
+  /* ─── Toast / Balloon ─── */
+  .copied-toast {
+    position: fixed;
+    bottom: 32px;
+    right: 24px;
+    background: #ffffe1;
+    color: var(--win-text);
+    padding: 6px 12px;
+    border: 1px solid var(--win-darker);
+    font-family: var(--font);
+    font-size: 11px;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.15s;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .copied-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── Divider ─── */
+  .divider {
+    height: 0;
+    border-top: 1px solid var(--win-dark);
+    border-bottom: 1px solid var(--win-light);
+    margin: 8px 0;
+  }
+
+  /* ─── Progress-bar style header accent ─── */
+  .app-header-text {
+    font-size: 11px;
+    color: var(--win-disabled);
+    margin-bottom: 8px;
   }
 
   @media (max-width: 600px) {
     .row { grid-template-columns: 1fr; }
-    header { padding: 20px 16px; }
-    .container { padding: 20px 16px; }
+    body { padding: 2px; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>ARTPOWER UTM Link Generator</h1>
-  <p>Build tagged URLs for tracking social, podcast, and partner traffic to artpower.io</p>
-</header>
+<!-- ═══════════════ Main Window ═══════════════ -->
+<div class="window">
 
-<div class="container">
-
-  <!-- How It Works -->
-  <div class="how-it-works open" id="how-it-works">
-    <div class="how-it-works-toggle" onclick="toggleHowItWorks()">
-      <h2>How does this work?</h2>
-      <span class="arrow">&#9660;</span>
+  <!-- Title Bar -->
+  <div class="title-bar">
+    <div class="title-bar-left">
+      <div class="title-bar-icon">&#128279;</div>
+      ARTPOWER UTM Link Generator
     </div>
-    <div class="how-it-works-body">
-      <p style="margin-bottom: 12px;">When you share a link to artpower.io on social media, in a newsletter, or anywhere else, we have no way of knowing where visitors came from once they land on the site. UTM tags fix that. They're small labels added to the end of a URL that tell Google Analytics exactly where each visitor clicked from.</p>
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-text">Fill in the fields below. <strong>Source</strong> is the platform (Instagram, LinkedIn, etc.), <strong>Medium</strong> is the type of content, and <strong>Campaign</strong> groups related posts together.</div>
+    <div class="title-bar-buttons">
+      <div class="title-btn" title="Minimize">_</div>
+      <div class="title-btn" title="Maximize">&#9633;</div>
+      <div class="title-btn" title="Close" style="font-family:Marlett,sans-serif; font-size:11px; color:#000;">&#10005;</div>
+    </div>
+  </div>
+
+  <!-- Menu Bar -->
+  <div class="menu-bar">
+    <span class="menu-item">File</span>
+    <span class="menu-item">Edit</span>
+    <span class="menu-item">View</span>
+    <span class="menu-item">Help</span>
+  </div>
+
+  <!-- Window Body -->
+  <div class="window-body">
+
+    <p class="app-header-text">Build tagged URLs for tracking social, podcast, and partner traffic to artpower.io</p>
+
+    <!-- How It Works -->
+    <div class="how-it-works open" id="how-it-works">
+      <button class="how-it-works-toggle" onclick="toggleHowItWorks()">
+        <span class="arrow">&#9658;</span>
+        How does this work?
+      </button>
+      <div class="how-it-works-body">
+        <p>When you share a link to artpower.io on social media, in a newsletter, or anywhere else, we have no way of knowing where visitors came from once they land on the site. UTM tags fix that. They're small labels added to the end of a URL that tell Google Analytics exactly where each visitor clicked from.</p>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Fill in the fields below. <strong>Source</strong> is the platform (Instagram, LinkedIn, etc.), <strong>Medium</strong> is the type of content, and <strong>Campaign</strong> groups related posts together.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">The tool builds a tagged URL at the bottom. It's just the normal artpower.io link with tracking info added to the end.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Shorten it. Click <strong>"Copy &amp; open Bitly"</strong> — it copies your tagged URL and opens Bitly in a new tab. Paste and shorten to get a link like <code style="font-family:Courier New;background:#d4d0c8;padding:0 3px;border:1px inset;">bit.ly/3xKp2m</code>.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Use the short link in your post. Bitly redirects through your tagged URL, and GA4 captures everything automatically.</div>
+        </div>
+        <p style="margin-top:4px;font-size:10px;color:var(--win-disabled);">The visitor only ever sees the short link. UTM data is invisible to them but fully visible in GA4. Hover over the [?] icons for more help.</p>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-text">The tool builds a tagged URL at the bottom. It's just the normal artpower.io link with tracking info added to the end.</div>
+    </div>
+
+    <!-- ─── Destination URL ─── -->
+    <div class="group-box">
+      <div class="group-box-inner">
+        <span class="group-label">Destination URL</span>
+        <div class="field-group" id="fg-url">
+          <label>
+            Destination URL <span class="required">*</span><span class="hint">The artpower.io page you're linking to</span>
+            <span class="tooltip-trigger">?
+              <span class="tooltip-box">
+                <strong>This is the page you want people to land on.</strong> Pick from the presets or type a custom URL.<br>
+                <span class="tip-example">https://artpower.io<br>https://tortoise.artpower.io/</span>
+              </span>
+            </span>
+          </label>
+          <select id="base-url-preset" onchange="handleBaseUrlPreset()" style="margin-bottom:4px;">
+            <option value="">Pick a destination or type below...</option>
+            <option value="https://artpower.io">artpower.io — Main site homepage</option>
+            <option value="https://tortoise.artpower.io/">tortoise.artpower.io — Tortoise app</option>
+          </select>
+          <input type="text" id="base-url" placeholder="https://artpower.io" value="">
+          <div class="validation-error">Please enter a valid URL starting with https://</div>
+        </div>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-text">Shorten it. Tagged URLs are long and look messy in posts. Click <strong>"Copy & open Bitly"</strong> — it copies your tagged URL and opens Bitly in a new tab. Just paste and Bitly gives you a short link like <code style="background:rgba(0,0,0,0.08);padding:1px 4px;border-radius:3px;">bit.ly/3xKp2m</code> that you can share anywhere.</div>
+    </div>
+
+    <!-- ─── Source + Medium ─── -->
+    <div class="group-box">
+      <div class="group-box-inner">
+        <span class="group-label">UTM Parameters</span>
+        <div class="row">
+          <div class="field-group" id="fg-source">
+            <label>
+              Source <span class="required">*</span><span class="hint">Where the click comes from</span>
+              <span class="tooltip-trigger">?
+                <span class="tooltip-box">
+                  <strong>Which platform are you posting on?</strong> Pick Instagram, LinkedIn, Podcast, etc. Choose "Custom" to type your own.
+                </span>
+              </span>
+            </label>
+            <select id="utm-source" onchange="handleSourceChange()">
+              <option value="">Select source...</option>
+              <option value="instagram">Instagram</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="substack">Substack</option>
+              <option value="podcast">Podcast</option>
+              <option value="email">Email</option>
+              <option value="twitter">Twitter / X</option>
+              <option value="facebook">Facebook</option>
+              <option value="tiktok">TikTok</option>
+              <option value="qr">QR Code</option>
+              <option value="outreach">Direct Outreach</option>
+              <option value="custom">Custom...</option>
+            </select>
+            <input type="text" id="utm-source-custom" placeholder="e.g. partner-culturesource" style="display:none; margin-top:4px;">
+            <div class="validation-error">Source is required</div>
+          </div>
+
+          <div class="field-group" id="fg-medium">
+            <label>
+              Medium <span class="required">*</span><span class="hint">Channel type</span>
+              <span class="tooltip-trigger">?
+                <span class="tooltip-box">
+                  <strong>What kind of content carries the link?</strong> Auto-filled when you pick a source. "Social post" for feeds, "Story/Reel" for short-form video, etc.
+                </span>
+              </span>
+            </label>
+            <select id="utm-medium" onchange="handleMediumChange()">
+              <option value="">Select medium...</option>
+              <option value="social">Social post</option>
+              <option value="social-bio">Social bio link</option>
+              <option value="social-story">Story / Reel</option>
+              <option value="email">Email</option>
+              <option value="podcast">Podcast</option>
+              <option value="blog">Blog / Article</option>
+              <option value="paid">Paid ad</option>
+              <option value="referral">Partner referral</option>
+              <option value="event">Event / Print</option>
+              <option value="custom">Custom...</option>
+            </select>
+            <input type="text" id="utm-medium-custom" placeholder="e.g. webinar" style="display:none; margin-top:4px;">
+            <div class="validation-error">Medium is required</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Campaign -->
+        <div class="field-group" id="fg-campaign">
+          <label>
+            Campaign <span class="required">*</span><span class="hint">Format: yyyy-mm-description or ongoing-description</span>
+            <span class="tooltip-trigger">?
+              <span class="tooltip-box">
+                <strong>What effort is this link part of?</strong> Groups related posts together.<br>
+                <span class="tip-example">2026-04-organic<br>2026-04-pit-conference<br>ongoing-community</span>
+              </span>
+            </span>
+          </label>
+          <select id="utm-campaign-preset" onchange="handleCampaignPreset()" style="margin-bottom:4px;">
+            <option value="">Start from preset or type below...</option>
+            <option value="2026-04-organic">2026-04-organic (one-off April post)</option>
+            <option value="2026-03-v17-launch">2026-03-v17-launch</option>
+            <option value="2026-04-pit-conference">2026-04-pit-conference</option>
+            <option value="2026-04-podcast-restart">2026-04-podcast-restart</option>
+            <option value="ongoing-rate-calculator">ongoing-rate-calculator</option>
+            <option value="ongoing-community">ongoing-community</option>
+            <option value="ongoing-resource-studio">ongoing-resource-studio</option>
+          </select>
+          <input type="text" id="utm-campaign" placeholder="e.g. 2026-04-podcast-restart">
+          <div class="validation-error">Campaign is required</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Content + Term -->
+        <div class="row">
+          <div class="field-group">
+            <label>
+              Content<span class="hint">Optional</span>
+              <span class="tooltip-trigger">?
+                <span class="tooltip-box">
+                  <strong>Which specific post or link is this?</strong> Tells apart different posts within the same campaign.<br>
+                  <span class="tip-example">artist-spotlight-marcos<br>carousel-slide-cta<br>episode-12-shownotes</span>
+                </span>
+              </span>
+            </label>
+            <input type="text" id="utm-content" placeholder="e.g. artist-spotlight-marcos">
+          </div>
+
+          <div class="field-group">
+            <label>
+              Term<span class="hint">Optional</span>
+              <span class="tooltip-trigger">?
+                <span class="tooltip-box">
+                  <strong>What topic does this link relate to?</strong> Compare how different topics perform.<br>
+                  <span class="tip-example">budgeting<br>rate-calculator<br>community<br>artist-income</span>
+                </span>
+              </span>
+            </label>
+            <input type="text" id="utm-term" placeholder="e.g. budgeting">
+          </div>
+        </div>
       </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <div class="step-text">Use the short link in your post. The tracking still works — Bitly redirects through your tagged URL, and GA4 captures everything automatically.</div>
+    </div>
+
+    <!-- ─── Output ─── -->
+    <div class="group-box">
+      <div class="group-box-inner">
+        <span class="group-label">Generated URL</span>
+        <div class="output-section">
+          <div class="output-label">
+            Tagged URL:
+            <span class="tooltip-trigger">?
+              <span class="tooltip-box">
+                <strong>This is your tagged link.</strong> When someone clicks it, they land on your chosen page. The utm_ parts are invisible to visitors but visible in GA4.
+              </span>
+            </span>
+          </div>
+          <div class="output-url" id="output-url">
+            <span class="placeholder-msg">Fill in the fields above to generate your tagged URL</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="openBitly()" title="Copies the tagged URL to your clipboard and opens Bitly">Copy &amp; open Bitly &#8599;</button>
+            <button class="btn" onclick="copyUrl()" title="Copies the full tagged URL without opening Bitly">Copy URL only</button>
+            <button id="btn-copy-short" class="btn" onclick="copyShort()" title="Copies a shorter version without Content and Term fields." style="display:none;">Copy (no content/term)</button>
+            <button class="btn" onclick="clearAll()" title="Reset all fields">Clear</button>
+          </div>
+        </div>
       </div>
-      <p style="margin-top: 6px; font-size: 13px;">The visitor only ever sees the short link. The UTM data is invisible to them but fully visible to us in GA4. Hover over the <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--cream-dark);color:var(--text-light);font-size:11px;font-weight:700;">?</span> icons next to each field for more help.</p>
     </div>
+
+    <!-- ─── History ─── -->
+    <div class="history-section" id="history-section" style="display:none;">
+      <div class="group-box">
+        <div class="group-box-inner">
+          <span class="group-label">Recent Links (this session)</span>
+          <div id="history-list"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /window-body -->
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="status-panel" id="status-text">Ready</div>
+    <div class="status-panel" style="flex:0 0 auto; min-width:120px; text-align:center;">artpower.io</div>
   </div>
 
-  <!-- Base URL -->
-  <div class="field-group" id="fg-url">
-    <label>
-      Destination URL <span class="required">*</span> <span class="hint">The artpower.io page you're linking to</span>
-      <span class="tooltip-trigger">?
-        <span class="tooltip-box">
-          <strong>This is the page you want people to land on</strong> when they click your link. Pick from the two options above or type a custom URL. Use tortoise.artpower.io when linking directly to the app, or artpower.io for the main marketing site.
-          <span class="tip-example">https://artpower.io<br>https://tortoise.artpower.io/</span>
-        </span>
-      </span>
-    </label>
-    <select id="base-url-preset" onchange="handleBaseUrlPreset()" style="margin-bottom:8px;">
-      <option value="">Pick a destination or type below...</option>
-      <option value="https://artpower.io">artpower.io — Main site homepage</option>
-      <option value="https://tortoise.artpower.io/">tortoise.artpower.io — Tortoise app</option>
-    </select>
-    <input type="text" id="base-url" placeholder="https://artpower.io" value="">
-    <div class="validation-error">Please enter a valid URL starting with https://</div>
-  </div>
-
-  <div class="divider"></div>
-
-  <!-- Source + Medium -->
-  <div class="row">
-    <div class="field-group" id="fg-source">
-      <label>
-        Source <span class="required">*</span> <span class="hint">Where the click comes from</span>
-        <span class="tooltip-trigger">?
-          <span class="tooltip-box">
-            <strong>Which platform are you posting on?</strong> Pick the app or place where people will see your link. If you're posting on Instagram, pick Instagram. If it's a link in a podcast episode description, pick Podcast. For partner websites or something not listed, choose "Custom" and type it in.
-          </span>
-        </span>
-      </label>
-      <select id="utm-source" onchange="handleSourceChange()">
-        <option value="">Select source...</option>
-        <option value="instagram">Instagram</option>
-        <option value="linkedin">LinkedIn</option>
-        <option value="substack">Substack</option>
-        <option value="podcast">Podcast</option>
-        <option value="email">Email</option>
-        <option value="twitter">Twitter / X</option>
-        <option value="facebook">Facebook</option>
-        <option value="tiktok">TikTok</option>
-        <option value="qr">QR Code</option>
-        <option value="outreach">Direct Outreach</option>
-        <option value="custom">Custom...</option>
-      </select>
-      <input type="text" id="utm-source-custom" placeholder="e.g. partner-culturesource" style="display:none; margin-top:8px;">
-      <div class="validation-error">Source is required</div>
-    </div>
-
-    <div class="field-group" id="fg-medium">
-      <label>
-        Medium <span class="required">*</span> <span class="hint">Channel type</span>
-        <span class="tooltip-trigger">?
-          <span class="tooltip-box">
-            <strong>What kind of content carries the link?</strong> This gets auto-filled when you pick a source, but you can change it. "Social post" covers regular feed posts. "Story / Reel" is for ephemeral or short-form video. "Social bio link" is the persistent link in your profile. "Blog" is for Substack articles. "Event" is for QR codes on printed materials or conference handouts.
-          </span>
-        </span>
-      </label>
-      <select id="utm-medium" onchange="handleMediumChange()">
-        <option value="">Select medium...</option>
-        <option value="social">Social post</option>
-        <option value="social-bio">Social bio link</option>
-        <option value="social-story">Story / Reel</option>
-        <option value="email">Email</option>
-        <option value="podcast">Podcast</option>
-        <option value="blog">Blog / Article</option>
-        <option value="paid">Paid ad</option>
-        <option value="referral">Partner referral</option>
-        <option value="event">Event / Print</option>
-        <option value="custom">Custom...</option>
-      </select>
-      <input type="text" id="utm-medium-custom" placeholder="e.g. webinar" style="display:none; margin-top:8px;">
-      <div class="validation-error">Medium is required</div>
-    </div>
-  </div>
-
-  <!-- Campaign -->
-  <div class="field-group" id="fg-campaign">
-    <label>
-      Campaign <span class="required">*</span> <span class="hint">Format: yyyy-mm-description or ongoing-description</span>
-      <span class="tooltip-trigger">?
-        <span class="tooltip-box">
-          <strong>What effort is this link part of?</strong> A campaign groups related posts together so we can see their combined impact. For a one-off post that's not part of a bigger push, use the month + "organic" (e.g. 2026-04-organic). For something ongoing like promoting the rate calculator, use "ongoing-rate-calculator." Pick a preset above or type your own below.
-          <span class="tip-example">2026-04-organic<br>2026-04-pit-conference<br>ongoing-community</span>
-        </span>
-      </span>
-    </label>
-    <select id="utm-campaign-preset" onchange="handleCampaignPreset()">
-      <option value="">Start from preset or type below...</option>
-      <option value="2026-04-organic">2026-04-organic (one-off April post)</option>
-      <option value="2026-03-v17-launch">2026-03-v17-launch</option>
-      <option value="2026-04-pit-conference">2026-04-pit-conference</option>
-      <option value="2026-04-podcast-restart">2026-04-podcast-restart</option>
-      <option value="ongoing-rate-calculator">ongoing-rate-calculator</option>
-      <option value="ongoing-community">ongoing-community</option>
-      <option value="ongoing-resource-studio">ongoing-resource-studio</option>
-    </select>
-    <input type="text" id="utm-campaign" placeholder="e.g. 2026-04-podcast-restart" style="margin-top:8px;">
-    <div class="validation-error">Campaign is required</div>
-  </div>
-
-  <!-- Content + Term -->
-  <div class="row">
-    <div class="field-group">
-      <label>
-        Content <span class="hint">Optional</span>
-        <span class="tooltip-trigger">?
-          <span class="tooltip-box">
-            <strong>Which specific post or link is this?</strong> This is optional but really helpful. It lets us tell apart different posts within the same campaign. Use a short description of the specific piece of content.
-            <span class="tip-example">artist-spotlight-marcos<br>carousel-slide-cta<br>bio-link<br>episode-12-shownotes</span>
-          </span>
-        </span>
-      </label>
-      <input type="text" id="utm-content" placeholder="e.g. artist-spotlight-marcos">
-    </div>
-
-    <div class="field-group">
-      <label>
-        Term <span class="hint">Optional</span>
-        <span class="tooltip-trigger">?
-          <span class="tooltip-box">
-            <strong>What topic does this link relate to?</strong> Also optional. Useful when you want to compare how different topics perform. For example, do posts about "budgeting" drive more visits than posts about "community"?
-            <span class="tip-example">budgeting<br>rate-calculator<br>community<br>artist-income</span>
-          </span>
-        </span>
-      </label>
-      <input type="text" id="utm-term" placeholder="e.g. budgeting">
-    </div>
-  </div>
-
-  <div class="divider"></div>
-
-  <!-- Output -->
-  <div class="output-section">
-    <div class="output-label">Generated URL
-      <span class="tooltip-trigger" style="vertical-align: middle;">?
-        <span class="tooltip-box">
-          <strong>This is your tagged link.</strong> It works just like a normal link. When someone clicks it, they'll land on the page you chose above. The extra text at the end (the utm_ parts) is invisible to them but tells Google Analytics where the visit came from. Copy it and paste it wherever you're sharing the link.
-        </span>
-      </span>
-    </div>
-    <div class="output-url" id="output-url">
-      <span class="placeholder-msg">Fill in the fields above to generate your tagged URL</span>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="openBitly()" title="Copies the tagged URL to your clipboard and opens Bitly so you can paste and shorten it in one step">Copy &amp; open Bitly ↗</button>
-      <button class="btn btn-secondary" onclick="copyUrl()" title="Copies the full tagged URL without opening Bitly">Copy URL only</button>
-      <button id="btn-copy-short" class="btn btn-secondary" onclick="copyShort()" title="Copies a shorter version without the optional Content and Term fields." style="display:none;">Copy (no content/term)</button>
-      <button class="btn btn-secondary" onclick="clearAll()" title="Reset all fields to start a new link">Clear</button>
-    </div>
-  </div>
-
-  <!-- History -->
-  <div class="history-section" id="history-section" style="display:none;">
-    <h3>Recent Links (this session)</h3>
-    <div id="history-list"></div>
-  </div>
-
-</div>
+</div><!-- /window -->
 
 <div class="copied-toast" id="toast">Copied to clipboard</div>
 
@@ -655,7 +900,6 @@
     const sel = document.getElementById('utm-source').value;
     document.getElementById('utm-source-custom').style.display = sel === 'custom' ? 'block' : 'none';
 
-    // Auto-suggest medium based on source
     const mediumSelect = document.getElementById('utm-medium');
     const autoMap = {
       'instagram': 'social', 'linkedin': 'social', 'twitter': 'social',
@@ -704,18 +948,18 @@
 
   function updateOutput() {
     const outputEl = document.getElementById('output-url');
+    const statusEl = document.getElementById('status-text');
     const url = buildUrl(true);
 
-    // Show/hide "Copy short" button — only relevant when content or term have values
     const hasOptional = fields.content() || fields.term();
     document.getElementById('btn-copy-short').style.display = hasOptional ? 'inline-flex' : 'none';
 
     if (!url) {
       outputEl.innerHTML = '<span class="placeholder-msg">Fill in source, medium, and campaign to generate your URL</span>';
+      statusEl.textContent = 'Ready';
       return;
     }
 
-    // Colorize UTM params
     const [baseUrl, paramString] = url.split('?');
     const colorized = paramString.split('&').map(p => {
       const [key, val] = p.split('=');
@@ -723,6 +967,7 @@
     }).join('&');
 
     outputEl.innerHTML = baseUrl + '?<wbr>' + colorized;
+    statusEl.textContent = 'URL ready — ' + url.length + ' characters';
   }
 
   function validate() {
@@ -732,7 +977,6 @@
     const medium = fields.medium();
     const campaign = fields.campaign();
 
-    // Reset
     document.querySelectorAll('.field-group').forEach(fg => fg.classList.remove('error'));
 
     if (!url || (!url.startsWith('https://') && !url.startsWith('http://'))) {
@@ -765,7 +1009,7 @@
     if (!validate()) return;
     const url = buildUrl(true);
     navigator.clipboard.writeText(url).then(() => {
-      showToast('Copied! Bitly opening...');
+      showToast('Copied! Opening Bitly...');
       addToHistory(url);
       window.open('https://bitly.com/', '_blank');
     });
@@ -808,7 +1052,7 @@
       <div class="history-item">
         <div class="history-item-url">${item.url}</div>
         <span class="history-item-meta">${item.time}</span>
-        <button class="btn btn-secondary" onclick="copyFromHistory(${i})">Copy</button>
+        <button class="btn" onclick="copyFromHistory(${i})">Copy</button>
       </div>
     `).join('');
   }
