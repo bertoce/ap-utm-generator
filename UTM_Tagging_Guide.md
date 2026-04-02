@@ -7,19 +7,20 @@ Last updated: April 1, 2026
 
 ## What This Is
 
-UTM tags are small pieces of text added to the end of a URL. When someone clicks a tagged link, GA4 automatically records where they came from, what campaign brought them, and what specific piece of content they clicked. This lets us answer questions like: "Did that LinkedIn post about v1.7 actually drive traffic?" or "Which platform sends us the most engaged visitors?"
+UTM tags are small pieces of text added to the end of a URL. When someone clicks a tagged link, Google Analytics automatically records where they came from, what campaign brought them, and what specific piece of content they clicked. This lets us answer questions like: "Did that LinkedIn post about v1.7 actually drive traffic?" or "Which platform sends us the most engaged visitors?"
 
 Every link the team shares publicly that points to artpower.io or tortoise.artpower.io should be tagged.
 
 ---
 
-## The Standard Process (3 steps)
+## The Standard Process
 
-1. **Generate the tagged URL** using the generator tool (UTM_Link_Generator.html). Fill in source, medium, and campaign at minimum.
-2. **Shorten it with Bitly.** Click "Copy & open Bitly" — the tool copies your tagged URL and opens Bitly in a new tab. Paste it, get a short link like `bit.ly/3xKp2m`. The tracking still works. Bitly just creates a redirect through your tagged URL.
-3. **Share the short link** in your post, bio, show notes, or wherever. Visitors only see the short link. GA4 captures the full UTM data behind the scenes.
+1. **Generate the tracking link** using the generator tool (UTM_Link_Generator.html). Fill in source, medium, and campaign at minimum.
+2. **Copy the URL and drop it into the [AP Link Tracker](https://docs.google.com/spreadsheets/d/1LPLDzkFV-VzXK7tSIqNAs6ptDgeP2NNNieNyOOI3k0k/edit).** Paste a brief description of the link in column A (e.g. "artpower.io link for LinkedIn post about Pitt Conference") and the tracking link in column B. That's your part done.
+3. **Berto shortens it.** He'll take the tracking link, create a short link via the Linkly AP account, and add it to column C.
+4. **Use the short link from column C in your post.** The tracking still works. Linkly redirects through the tracking link and Google Analytics captures everything automatically.
 
-> The "Copy URL only" button is there if you ever need the raw tagged URL (e.g. for an email where you want to embed it as a hyperlink, or for a partner who manages their own shortening).
+> Cameron and Laini handle steps 1 and 2. Berto handles steps 3 and 4.
 
 ---
 
@@ -37,7 +38,11 @@ Every link the team shares publicly that points to artpower.io or tortoise.artpo
 
 ## Our Naming Conventions
 
-All values are **lowercase**, use **hyphens** instead of spaces, and stay **consistent** across the team. Consistency is what makes GA4 data readable. If Cameron tags a link as "Instagram" and Berto tags one as "ig", GA4 treats those as two separate sources.
+All values are **lowercase**, use **hyphens** instead of spaces, and stay **consistent** across the team. Consistency is what makes Google Analytics data readable. If Cameron tags a link as "Instagram" and Berto tags one as "ig", Google Analytics treats those as two separate sources.
+
+**Only use:** lowercase letters (`a-z`), numbers (`0-9`), and hyphens (`-`)
+
+**Never use:** spaces, periods (`.`), slashes (`/`), ampersands (`&`), question marks (`?`), hashes (`#`), plus signs (`+`), percent signs (`%`), or uppercase letters. These will break the URL or corrupt the data in Google Analytics. The generator strips them automatically, but good to know if you're ever building a link manually.
 
 ### utm_source (the platform)
 
@@ -109,7 +114,7 @@ Examples:
 
 ## Putting It Together
 
-A tagged URL looks like this:
+A tracking link looks like this:
 
 ```
 https://artpower.io/resources?utm_source=instagram&utm_medium=social&utm_campaign=2026-04-organic&utm_content=resource-tip-budgeting&utm_term=budgeting
@@ -163,9 +168,9 @@ https://artpower.io?utm_source=partner-culturesource&utm_medium=referral&utm_cam
 
 ---
 
-## How This Shows Up in GA4
+## How This Shows Up in Google Analytics
 
-Once tagged links are in use, you can find the data in GA4 under:
+Once tagged links are in use, you can find the data in Google Analytics under:
 
 - **Reports > Acquisition > Traffic Acquisition** — shows sessions by source/medium
 - **Reports > Acquisition > User Acquisition** — shows new users by first touch source
@@ -179,11 +184,11 @@ In our weekly dashboard, we can add a "Traffic Sources" section that pulls direc
 
 1. **Every public link to artpower.io gets tagged.** No exceptions.
 2. **Use the generator tool** (UTM_Link_Generator.html) to build links. Don't type UTM parameters by hand.
-3. **Lowercase everything.** GA4 treats "Instagram" and "instagram" as different sources.
+3. **Lowercase everything.** Google Analytics treats "Instagram" and "instagram" as different sources.
 4. **Hyphens, not underscores or spaces.** `v17-launch`, not `v17_launch` or `v17 launch`.
 5. **Be consistent with campaign names.** Check what campaign names are already in use before creating a new one.
 6. **Update this guide** if you add a new source or campaign pattern.
-7. **Always shorten before posting.** Use Bitly via the "Copy & open Bitly" button in the generator. Tagged URLs are too long to share as-is. Shortening does not affect tracking.
+7. **Never post the tracking link directly.** It's too long for social. Drop it in the spreadsheet and wait for the short link from Berto. Shortening does not affect tracking.
 
 ---
 

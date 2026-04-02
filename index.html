@@ -421,7 +421,7 @@
 
 <header>
   <h1>ARTPOWER UTM Link Generator</h1>
-  <p>Build tagged URLs for tracking social, podcast, and partner traffic to artpower.io</p>
+  <p>Build tracking links for tracking social, podcast, and partner traffic to artpower.io</p>
 </header>
 
 <div class="container">
@@ -433,24 +433,24 @@
       <span class="arrow">&#9660;</span>
     </div>
     <div class="how-it-works-body">
-      <p style="margin-bottom: 12px;">When you share a link to artpower.io on social media, in a newsletter, or anywhere else, we have no way of knowing where visitors came from once they land on the site. UTM tags fix that. They're small labels added to the end of a URL that tell Google Analytics exactly where each visitor clicked from.</p>
+      <p style="margin-bottom: 12px;">Every tagged link tells Google Analytics exactly where a visitor came from — platform, campaign, and specific post. Works for <strong>artpower.io</strong> and <strong>tortoise.artpower.io</strong>.</p>
       <div class="step">
         <div class="step-num">1</div>
-        <div class="step-text">Fill in the fields below. <strong>Source</strong> is the platform (Instagram, LinkedIn, etc.), <strong>Medium</strong> is the type of content, and <strong>Campaign</strong> groups related posts together.</div>
+        <div class="step-text">Fill in the fields. Source is the platform, Medium is the content type, Campaign groups related posts.</div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <div class="step-text">The tool builds a tagged URL at the bottom. It's just the normal artpower.io link with tracking info added to the end.</div>
+        <div class="step-text">Copy the tracking link at the bottom.</div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <div class="step-text">Shorten it. Tagged URLs are long and look messy in posts. Click <strong>"Copy & open Bitly"</strong> — it copies your tagged URL and opens Bitly in a new tab. Just paste and Bitly gives you a short link like <code style="background:rgba(0,0,0,0.08);padding:1px 4px;border-radius:3px;">bit.ly/3xKp2m</code> that you can share anywhere.</div>
+        <div class="step-text">Drop it in the <strong><a href="https://docs.google.com/spreadsheets/d/1LPLDzkFV-VzXK7tSIqNAs6ptDgeP2NNNieNyOOI3k0k/edit" target="_blank" style="color:var(--green-light);">AP Link Tracker</a></strong> — context in column A, tracking link in column B.</div>
       </div>
       <div class="step">
         <div class="step-num">4</div>
-        <div class="step-text">Use the short link in your post. The tracking still works — Bitly redirects through your tagged URL, and GA4 captures everything automatically.</div>
+        <div class="step-text">Berto shortens it via Linkly and adds the short link to column C. That's the one you post.</div>
       </div>
-      <p style="margin-top: 6px; font-size: 13px;">The visitor only ever sees the short link. The UTM data is invisible to them but fully visible to us in GA4. Hover over the <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--cream-dark);color:var(--text-light);font-size:11px;font-weight:700;">?</span> icons next to each field for more help.</p>
+      <p style="margin-top: 6px; font-size: 13px;">Visitors only see the short link. The tracking is invisible to them, fully visible to us in Google Analytics.</p>
     </div>
   </div>
 
@@ -460,7 +460,7 @@
       Destination URL <span class="required">*</span> <span class="hint">The artpower.io page you're linking to</span>
       <span class="tooltip-trigger">?
         <span class="tooltip-box">
-          <strong>This is the page you want people to land on</strong> when they click your link. Pick from the two options above or type a custom URL. Use tortoise.artpower.io when linking directly to the app, or artpower.io for the main marketing site.
+          Where should the link send people? Pick from the two options or paste any URL.
           <span class="tip-example">https://artpower.io<br>https://tortoise.artpower.io/</span>
         </span>
       </span>
@@ -483,7 +483,7 @@
         Source <span class="required">*</span> <span class="hint">Where the click comes from</span>
         <span class="tooltip-trigger">?
           <span class="tooltip-box">
-            <strong>Which platform are you posting on?</strong> Pick the app or place where people will see your link. If you're posting on Instagram, pick Instagram. If it's a link in a podcast episode description, pick Podcast. For partner websites or something not listed, choose "Custom" and type it in.
+            Where is this link being shared? Pick the platform. Choose "Custom" if it's not listed.
           </span>
         </span>
       </label>
@@ -510,7 +510,7 @@
         Medium <span class="required">*</span> <span class="hint">Channel type</span>
         <span class="tooltip-trigger">?
           <span class="tooltip-box">
-            <strong>What kind of content carries the link?</strong> This gets auto-filled when you pick a source, but you can change it. "Social post" covers regular feed posts. "Story / Reel" is for ephemeral or short-form video. "Social bio link" is the persistent link in your profile. "Blog" is for Substack articles. "Event" is for QR codes on printed materials or conference handouts.
+            What type of content is the link in? Auto-filled when you pick a source — change it if needed.
           </span>
         </span>
       </label>
@@ -538,7 +538,7 @@
       Campaign <span class="required">*</span> <span class="hint">Format: yyyy-mm-description or ongoing-description</span>
       <span class="tooltip-trigger">?
         <span class="tooltip-box">
-          <strong>What effort is this link part of?</strong> A campaign groups related posts together so we can see their combined impact. For a one-off post that's not part of a bigger push, use the month + "organic" (e.g. 2026-04-organic). For something ongoing like promoting the rate calculator, use "ongoing-rate-calculator." Pick a preset above or type your own below.
+          Groups related links so we can measure their combined impact. Pick a preset or type your own.
           <span class="tip-example">2026-04-organic<br>2026-04-pit-conference<br>ongoing-community</span>
         </span>
       </span>
@@ -564,7 +564,7 @@
         Content <span class="hint">Optional</span>
         <span class="tooltip-trigger">?
           <span class="tooltip-box">
-            <strong>Which specific post or link is this?</strong> This is optional but really helpful. It lets us tell apart different posts within the same campaign. Use a short description of the specific piece of content.
+            Identifies the specific post or link within a campaign. Helps tell apart multiple posts with the same source and campaign.
             <span class="tip-example">artist-spotlight-marcos<br>carousel-slide-cta<br>bio-link<br>episode-12-shownotes</span>
           </span>
         </span>
@@ -577,7 +577,7 @@
         Term <span class="hint">Optional</span>
         <span class="tooltip-trigger">?
           <span class="tooltip-box">
-            <strong>What topic does this link relate to?</strong> Also optional. Useful when you want to compare how different topics perform. For example, do posts about "budgeting" drive more visits than posts about "community"?
+            Tags the topic so you can compare how different themes perform across posts.
             <span class="tip-example">budgeting<br>rate-calculator<br>community<br>artist-income</span>
           </span>
         </span>
@@ -593,16 +593,15 @@
     <div class="output-label">Generated URL
       <span class="tooltip-trigger" style="vertical-align: middle;">?
         <span class="tooltip-box">
-          <strong>This is your tagged link.</strong> It works just like a normal link. When someone clicks it, they'll land on the page you chose above. The extra text at the end (the utm_ parts) is invisible to them but tells Google Analytics where the visit came from. Copy it and paste it wherever you're sharing the link.
+          Your tagged link. Paste it into the AP Link Tracker spreadsheet. It works like a normal link — visitors won't see the tracking info.
         </span>
       </span>
     </div>
     <div class="output-url" id="output-url">
-      <span class="placeholder-msg">Fill in the fields above to generate your tagged URL</span>
+      <span class="placeholder-msg">Fill in the fields above to generate your tracking link</span>
     </div>
     <div class="btn-row">
-      <button class="btn btn-primary" onclick="openBitly()" title="Copies the tagged URL to your clipboard and opens Bitly so you can paste and shorten it in one step">Copy &amp; open Bitly ↗</button>
-      <button class="btn btn-secondary" onclick="copyUrl()" title="Copies the full tagged URL without opening Bitly">Copy URL only</button>
+      <button class="btn btn-primary" onclick="copyUrl()" title="Copies the tracking link — paste it into column B of the AP Link Tracker spreadsheet">Copy URL</button>
       <button id="btn-copy-short" class="btn btn-secondary" onclick="copyShort()" title="Copies a shorter version without the optional Content and Term fields." style="display:none;">Copy (no content/term)</button>
       <button class="btn btn-secondary" onclick="clearAll()" title="Reset all fields to start a new link">Clear</button>
     </div>
@@ -638,17 +637,17 @@
     url: () => document.getElementById('base-url').value.trim(),
     source: () => {
       const sel = document.getElementById('utm-source').value;
-      if (sel === 'custom') return document.getElementById('utm-source-custom').value.trim().toLowerCase().replace(/\s+/g, '-');
+      if (sel === 'custom') return document.getElementById('utm-source-custom').value.trim().toLowerCase().replace(/[\s.\/\?\&\#\+\%\=\@\!\$\^\*\(\)\[\]\{\}\|\\,;:'"<>]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
       return sel;
     },
     medium: () => {
       const sel = document.getElementById('utm-medium').value;
-      if (sel === 'custom') return document.getElementById('utm-medium-custom').value.trim().toLowerCase().replace(/\s+/g, '-');
+      if (sel === 'custom') return document.getElementById('utm-medium-custom').value.trim().toLowerCase().replace(/[\s.\/\?\&\#\+\%\=\@\!\$\^\*\(\)\[\]\{\}\|\\,;:'"<>]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
       return sel;
     },
-    campaign: () => document.getElementById('utm-campaign').value.trim().toLowerCase().replace(/\s+/g, '-'),
-    content: () => document.getElementById('utm-content').value.trim().toLowerCase().replace(/\s+/g, '-'),
-    term: () => document.getElementById('utm-term').value.trim().toLowerCase().replace(/\s+/g, '-'),
+    campaign: () => document.getElementById('utm-campaign').value.trim().toLowerCase().replace(/[\s.\/\?\&\#\+\%\=\@\!\$\^\*\(\)\[\]\{\}\|\\,;:'"<>]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''),
+    content: () => document.getElementById('utm-content').value.trim().toLowerCase().replace(/[\s.\/\?\&\#\+\%\=\@\!\$\^\*\(\)\[\]\{\}\|\\,;:'"<>]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''),
+    term: () => document.getElementById('utm-term').value.trim().toLowerCase().replace(/[\s.\/\?\&\#\+\%\=\@\!\$\^\*\(\)\[\]\{\}\|\\,;:'"<>]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''),
   };
 
   function handleSourceChange() {
